@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carraros Grill — Churrascaria de dia, Pizzaria à noite</title>
+<meta name="description" content="Carraros Grill — churrascaria de dia, pizzaria à noite. Cardápio da semana, rodízio e ambiente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TOPO / NAV ============ -->
+<header class="site-header" id="topo">
+  <div class="header-inner">
+    <a class="brand" href="#topo">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 24c1-6 4-9 4-13 0 4 3 5 3 9 0-3 2-4 2-7 0 4 4 6 4 10a6.5 6.5 0 0 1-13 1z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">Carraros <em>Grill</em></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navegação principal">
+      <a href="#cardapio">Cardápio da semana</a>
+      <a href="#pizzaria">Pizzaria à noite</a>
+      <a href="#ambiente">Ambiente</a>
+      <a href="#localizacao">Localização &amp; horário</a>
+    </nav>
+
+    <span class="turno-badge" id="turnoBadge" aria-hidden="true"></span>
+
+    <a class="btn btn-ghost nav-cta" href="#reserva">Reservar mesa</a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMobile" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="nav-mobile" id="navMobile" aria-label="Navegação móvel">
+    <a href="#cardapio">Cardápio da semana</a>
+    <a href="#pizzaria">Pizzaria à noite</a>
+    <a href="#ambiente">Ambiente</a>
+    <a href="#localizacao">Localização &amp; horário</a>
+    <a href="#reserva" class="btn btn-primary">Reservar mesa</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-ember" aria-hidden="true">
+    <canvas id="emberCanvas"></canvas>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Churrascaria de dia · Pizzaria à noite</p>
+    <h1 class="hero-title">
+      Brasa de dia,<br>
+      <span class="hero-title-accent">forno à noite.</span>
+    </h1>
+    <p class="hero-sub">
+      De almoço, espeto na brasa e fogo de chão. De noite, a casa vira pizzaria
+      de forno a lenha. Um cardápio que muda de manhã pra noite — todo dia da semana.
+    </p>
+    <div class="hero-actions">
+      <a href="#cardapio" class="btn btn-primary">Ver cardápio do dia</a>
+      <a href="#pizzaria" class="btn btn-outline">Ver pizzas da noite</a>
+    </div>
+  </div>
+
+  <a href="#cardapio" class="hero-scroll" aria-label="Rolar para o cardápio">
+    <span></span>
+  </a>
+</section>
+
+<!-- ============ FAIXA DE PONTOS (assinatura visual) ============ -->
+<section class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>MAL PASSADA</span><span>·</span>
+    <span>AO PONTO</span><span>·</span>
+    <span>BEM PASSADA</span><span>·</span>
+    <span>NA BRASA</span><span>·</span>
+    <span>MUSSARELA</span><span>·</span>
+    <span>MARGUERITA</span><span>·</span>
+    <span>FORNO A LENHA</span><span>·</span>
+    <span>MAL PASSADA</span><span>·</span>
+    <span>AO PONTO</span><span>·</span>
+    <span>BEM PASSADA</span><span>·</span>
+    <span>NA BRASA</span><span>·</span>
+    <span>MUSSARELA</span><span>·</span>
+    <span>MARGUERITA</span><span>·</span>
+    <span>FORNO A LENHA</span><span>·</span>
+  </div>
+</section>
+
+<!-- ============ CARDÁPIO DA SEMANA ============ -->
+<section class="menu-section" id="cardapio">
+  <div class="section-head">
+    <p class="section-eyebrow">A semana na grelha</p>
+    <h2 class="section-title">Cardápio de cada dia</h2>
+    <p class="section-sub">De almoço é churrasco, de noite é pizza. Escolha o turno e o dia — o destaque muda com ele.</p>
+  </div>
+
+  <div class="turno-switch" id="turnoSwitch" role="tablist" aria-label="Turno do dia">
+    <button class="turno-btn active" id="turnoDia" role="tab" aria-selected="true" data-turno="dia">
+      <span class="turno-icon" aria-hidden="true">☀</span>
+      <span>Almoço · Churrasco</span>
+    </button>
+    <button class="turno-btn" id="turnoNoite" role="tab" aria-selected="false" data-turno="noite">
+      <span class="turno-icon" aria-hidden="true">☾</span>
+      <span>Noite · Pizzaria</span>
+    </button>
+  </div>
+
+  <div class="menu-tabs" role="tablist" aria-label="Dias da semana" id="menuTabs">
+    <!-- preenchido via JS -->
+  </div>
+
+  <div class="menu-panels" id="menuPanels">
+    <!-- preenchido via JS -->
+  </div>
+</section>
+
+<!-- ============ RODÍZIO ============ -->
+<section class="rodizio" id="rodizio">
+  <div class="rodizio-inner">
+    <div class="rodizio-text">
+      <p class="section-eyebrow">Almoço · todos os dias de funcionamento</p>
+      <h2 class="section-title">Rodízio na brasa</h2>
+      <p>
+        Enquanto o cardápio do dia muda, o rodízio de almoço é fixo: picanha, fraldinha,
+        alcatra, costela, linguiça artesanal e corações de frango sobem à mesa direto do espeto,
+        no seu tempo. Acompanha buffet de saladas, farofa de banana e pão de alho assado na brasa.
+        Às 18h o fogo de chão dá lugar ao forno de pizza.
+      </p>
+      <ul class="rodizio-list">
+        <li><span>Picanha</span><small>corte nobre, sal grosso</small></li>
+        <li><span>Costela</span><small>8 horas na brasa baixa</small></li>
+        <li><span>Linguiça artesanal</span><small>receita da casa</small></li>
+        <li><span>Buffet de saladas</span><small>colheita do dia</small></li>
+      </ul>
+    </div>
+
+    <div class="rodizio-visual" aria-hidden="true">
+      <svg viewBox="0 0 320 320" class="skewer-art">
+        <circle cx="160" cy="160" r="150" class="ring-outer"/>
+        <circle cx="160" cy="160" r="120" class="ring-inner"/>
+        <g class="skewer-group">
+          <line x1="60" y1="160" x2="260" y2="160" class="skewer-line"/>
+          <ellipse cx="100" cy="160" rx="22" ry="16" class="meat meat-1"/>
+          <ellipse cx="140" cy="160" rx="18" ry="14" class="meat meat-2"/>
+          <ellipse cx="178" cy="160" rx="20" ry="15" class="meat meat-3"/>
+          <ellipse cx="216" cy="160" rx="18" ry="14" class="meat meat-4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIZZARIA À NOITE ============ -->
+<section class="pizzaria" id="pizzaria">
+  <div class="pizzaria-inner">
+    <div class="pizzaria-visual" aria-hidden="true">
+      <svg viewBox="0 0 320 320" class="pizza-art">
+        <circle cx="160" cy="160" r="150" class="ring-outer"/>
+        <circle cx="160" cy="160" r="120" class="oven-glow"/>
+        <g class="pizza-group">
+          <circle cx="160" cy="160" r="86" class="pizza-base"/>
+          <circle cx="160" cy="160" r="86" class="pizza-crust"/>
+          <circle cx="128" cy="132" r="9" class="topping topping-1"/>
+          <circle cx="178" cy="120" r="9" class="topping topping-1"/>
+          <circle cx="200" cy="160" r="9" class="topping topping-1"/>
+          <circle cx="172" cy="196" r="9" class="topping topping-1"/>
+          <circle cx="128" cy="190" r="9" class="topping topping-1"/>
+          <circle cx="150" cy="158" r="7" class="topping topping-2"/>
+          <circle cx="186" cy="186" r="7" class="topping topping-2"/>
+          <circle cx="138" cy="118" r="7" class="topping topping-2"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="pizzaria-text">
+      <p class="section-eyebrow">Noite · forno a lenha</p>
+      <h2 class="section-title">Pizzaria à noite</h2>
+      <p>
+        Quando o sol cai, a casa muda de roupa: o salão que era churrascaria vira pizzaria
+        de forno a lenha. Massa de fermentação longa, mussarela de búfala e os mesmos
+        cortes do almoço aparecem fatiados em algumas das pizzas salgadas da casa.
+      </p>
+      <ul class="rodizio-list">
+        <li><span>Marguerita</span><small>mussarela de búfala e manjericão</small></li>
+        <li><span>Costela desfiada</span><small>com cebola caramelizada</small></li>
+        <li><span>Calabresa artesanal</span><small>cebola roxa e azeitona</small></li>
+        <li><span>Quatro queijos</span><small>finalizada com orégano fresco</small></li>
+      </ul>
+      <a href="#cardapio" class="btn btn-outline pizzaria-cta">Ver pizzas do dia</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARROSSEL DE AMBIENTE ============ -->
+<section class="ambiente" id="ambiente">
+  <div class="section-head">
+    <p class="section-eyebrow">Onde a brasa acontece</p>
+    <h2 class="section-title">O ambiente</h2>
+    <p class="section-sub">Madeira, ferro e fumaça. Um salão pensado para mesa longa — com fogo de chão de dia e forno a lenha à vista de noite.</p>
+  </div>
+
+  <div class="carousel" id="carousel">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- slides via JS -->
+    </div>
+
+    <button class="carousel-btn carousel-prev" id="carPrev" aria-label="Slide anterior">‹</button>
+    <button class="carousel-btn carousel-next" id="carNext" aria-label="Próximo slide">›</button>
+
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+</section>
+
+<!-- ============ LOCALIZAÇÃO / HORÁRIO ============ -->
+<section class="info" id="localizacao">
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Horário</h3>
+      <dl class="hours">
+        <div><dt>Seg</dt><dd>Fechado</dd></div>
+        <div><dt>Ter — Sáb · Almoço</dt><dd>12h às 16h</dd></div>
+        <div><dt>Ter — Sáb · Noite</dt><dd>18h às 23h</dd></div>
+        <div><dt>Dom · Almoço</dt><dd>12h às 17h</dd></div>
+      </dl>
+    </div>
+
+    <div class="info-card">
+      <h3>Endereço</h3>
+      <p>Rua das Brasas, 482 — Vila Carvão<br>São Paulo, SP</p>
+      <p class="muted">Estacionamento próprio com manobrista</p>
+    </div>
+
+    <div class="info-card" id="reserva">
+      <h3>Reservar mesa</h3>
+      <p>Atendemos por telefone e WhatsApp todos os dias de funcionamento.</p>
+      <a href="tel:+5511999999999" class="btn btn-primary btn-block">(11) 99999-9999</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="brand-text small">Carraros <em>Grill</em></span>
+    <p>© <span id="ano"></span> Carraros Grill. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
