@@ -1,0 +1,9 @@
+1- Titulo do cardapio mudar conforme altere entre cardapio do dia e da noite.
+
+2- Alterar cardapio
+
+3- Colocar no cardapio da pizzaria dias de promocoes e valores
+
+4- Colocar fotos(reais ou ficticias) no carrosel do site
+
+5- Alterar os horarios do site
